@@ -1,0 +1,706 @@
+:root {
+    --primary: #e74c5e;           /* Основной цвет (розово-красный) для кнопок ссылок */
+    --primary-dark: #c9394a;      /* Темнее основного  */
+    --secondary: #2c3e50;         /* Вторичный цвет для текста */
+    --light: #faf9f7;             /* Светлый фон страницы */
+    --white: #ffffff;             /* Белый цвет для карточек и header */
+    --gray: #7f8c8d;              /* Серый цвет для вторичного текста */
+    --gray-light: #ecf0f1;        /* Светло-серый для границ, фона */
+    --danger: #e74c3c;            /* красный для кнопок удаления */
+    --success: #27ae60;           /* зелёный для успешных сообщений */
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Тень для карточек  */
+    --radius: 12px;               /* Скругление углов для карточек и кнопок */
+}
+
+/*
+   Убираем стандартные отступы браузера для всех элементов
+*/
+* {
+    margin: 0;                    /* Убираем внешние отступы  */
+    padding: 0;                   /* Убираем внутренние отступы*/
+    box-sizing: border-box;       /* padding и border не добавляются сверху */
+}
+
+/*
+   Стили применяются ко всей странице
+*/
+
+
+body {
+    font-family: 'Montserrat', sans-serif;  /* Основной шрифт для текста подключён через Google Fonts */
+    font-weight: 400;                       /* Обычная толщина шрифта */
+    color: var(--secondary);                /* Цвет текста тёмно-синий */
+    background: var(--light);               /* Фон страницы светло-бежевый */
+    line-height: 1.6;                       /* Высота строки 160% от размера шрифта */
+    min-height: 100vh;                      /* Минимальная высота 100% высоты экрана */
+}
+
+/*
+   СТИЛИ ДЛЯ ЗАГОЛОВКОВ
+*/
+
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif; /* шрифт для заголовков */
+    font-weight: 500;                         /* Средняя толщина */
+}
+
+/*
+   СТИЛИ ДЛЯ ССЫЛОК
+   Убираем подчёркивание
+*/
+a {
+    text-decoration: none;  /* Убираем подчёркивание */
+    color: inherit;
+}
+
+/*
+   СТИЛИ ДЛЯ ИЗОБРАЖЕНИЙ
+   Делаем изображения адаптивными
+*/
+img {
+    max-width: 100%;  /* Максимальная ширина не больше контейнера */
+    height: auto;     /* Высота автоматически подстраивается сохраняя пропорции */
+}
+
+/*
+   КОНТЕЙНЕР
+*/
+.container {
+    max-width: 1200px;    /* Максимальная ширина контента*/
+    margin: 0 auto;       /* центрирует контент */
+    padding: 0 20px;      /* Внутренние отступы слева и справа  */
+}
+
+/*
+   ШАПКА САЙТА (HEADER)
+   Шапка с логотипом и навигацией прилипает к верху при прокрутке
+*/
+.header {
+    background: var(--white);        /* Белый фон шапки */
+    padding: 15px 0;                 /* Отступы сверху и снизу */
+    box-shadow: var(--shadow);       /* Тень под шапкой */
+    position: sticky;                /* шапка остаётся видимой при прокрутке */
+    top: 0;                          /* Прилипает к верху экрана */
+    z-index: 100;                    /* Слой поверх другого контента  */
+}
+
+/* Контейнер внутри header */
+.header .container {
+    display: flex;                   /* Flexbox контейнер */
+    justify-content: space-between;  /*  логотип слева, навигация справа */
+    align-items: center;             /* Выравнивает элементы по центру по вертикали */
+}
+
+/*
+   ЛОГОТИП
+*/
+.logo {
+    font-family: 'Cormorant Garamond', serif; /* шрифт */
+    font-size: 28px;                 /* Размер */
+    font-weight: 600;                /* Полужирный */
+    color: var(--primary);           /* Розовый цвет */
+}
+
+/*
+   НАВИГАЦИЯ
+   Меню с ссылками на страницы сайта
+*/
+.nav {
+    display: flex;                   /* элементы в ряд */
+    align-items: center;             /* Выравнивание по центру по вертикали */
+    gap: 25px;                       /* Расстояние между ссылками */
+}
+
+/* Ссылки в навигации */
+.nav-link {
+    font-size: 14px;                 /* Размер текста */
+    font-weight: 500;                /* Средняя толщина */
+    color: var(--secondary);         /* цвет */
+    transition: color 0.3s;          /* Плавная анимация изменения цвета (0.3 секунды) */
+}
+
+/* Эффект при наведении на ссылку */
+.nav-link:hover {
+    color: var(--primary);           /* При наведении цвет меняется на розовый */
+}
+
+/* Кнопка "Регистрация"  */
+.btn-nav {
+    background: var(--primary);      /* Розовый фон */
+    color: var(--white) !important;  /* Белый текст */
+    padding: 10px 20px;              /* Отступы внутри */
+    border-radius: 25px;             /* Круглые края */
+}
+
+/* Эффект при наведении на кнопку */
+.btn-nav:hover {
+    background: var(--primary-dark); /* Темнее при наведении */
+}
+
+/*
+   КНОПКИ
+*/
+.btn {
+    display: inline-block;           /* Блочно-строчный элемент */
+    padding: 14px 32px;              /* Отступы */
+    border: none;                    /* Убираем рамку */
+    border-radius: 25px;             /* Круглые края */
+    font-family: 'Montserrat', sans-serif; /* Шрифт кнопки */
+    font-size: 14px;                 /* Размер текста */
+    font-weight: 500;                /* Средняя толщина */
+    cursor: pointer;                 /* указывает, что кликабельно */
+    transition: all 0.3s;            /* Плавная анимация 0.3 секунды */
+    text-align: center;              /* Текст по центру */
+}
+
+/* Основная кнопка */
+.btn-primary {
+    background: var(--primary);      /* Розовый фон */
+    color: var(--white);             /* Белый текст */
+}
+
+/* Эффект при наведении на основную кнопку */
+.btn-primary:hover {
+    background: var(--primary-dark); /* Темнее фон */
+    transform: translateY(-2px);     /* Сдвиг вверх  */
+}
+
+/* Кнопка удаления  */
+.btn-danger {
+    background: var(--danger);       /* Красный фон */
+    color: var(--white);             /* Белый текст */
+}
+
+/* Эффект при наведении на кнопку удаления */
+.btn-danger:hover {
+    background: #c0392b;             /* Тёмно-красный */
+}
+
+/* Кнопка на всю ширину контейнера */
+.btn-full {
+    width: 100%;                     /* Занимает 100% ширины  */
+}
+
+/* Маленькая кнопка для удаления заказа */
+.btn-small {
+    padding: 8px 16px;               /* Меньшие отступы */
+    font-size: 12px;                 /* Меньший размер текста */
+}
+
+/* Кнопка "Заказать" на карточке торта */
+.btn-order {
+    background: var(--primary);      /* Розовый фон */
+    color: var(--white);             /* Белый текст */
+    width: 100%;                     /* На всю ширину карточки */
+    padding: 12px;                   /* Отступы со всех сторон */
+    border-radius: 8px;              /* Меньшее скругление */
+}
+
+/* Эффект при наведении */
+.btn-order:hover {
+    background: var(--primary-dark); /* Темнее */
+}
+
+/*
+   ГЛАВНАЯ СЕКЦИЯ (HERO)
+   Большой заголовок на главной странице с градиентным фоном
+*/
+.hero {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    padding: 100px 0;                /* Большие отступы сверху и снизу */
+    text-align: center;              /* Текст по центру */
+}
+
+/* Заголовок в hero-секции */
+.hero-title {
+    font-size: 56px;                 /* Очень большой размер текста */
+    margin-bottom: 20px;             /* Отступ снизу  */
+    color: var(--secondary);         /* цвет */
+}
+
+/* Подзаголовок в hero-секции */
+.hero-subtitle { 
+    font-size: 18px;                 /* Средний размер текста */
+    color: var(--gray);              /* Серый цвет */
+    margin-bottom: 40px;             /* Отступ снизу */
+}
+
+/*
+   СЕКЦИЯ ПРЕИМУЩЕСТВ (FEATURES)
+   Три карточки с преимуществами на главной странице
+*/
+
+.features {
+    padding: 80px 0;                 /* Большие отступы сверху и снизу */
+    background: var(--white);        /* Белый фон */
+}
+
+/* Заголовок секции */
+.section-title {
+    text-align: center;              /* По центру */
+    font-size: 40px;                 /* Большой размер */
+    margin-bottom: 50px;             /* Отступ снизу */
+}
+
+/* Сетка карточек */
+.features-grid {
+    display: grid;                   /* Grid для создания сетки */
+    grid-template-columns: repeat(3, 1fr); /* 3 колонки одинаковой ширины */
+    gap: 30px;                       /* Расстояние между карточками  */
+}
+
+/* Карточка преимущества */
+.feature-card {
+    text-align: center;              /* Текст по центру */
+    padding: 40px 30px;              /* Отступы внутри: */
+    background: var(--light);        /* Светлый фон */
+    border-radius: var(--radius);    /* Скруглённые углы */
+}
+
+/* Иконка в карточке */
+.feature-icon {
+    font-size: 48px;                 /* Большой размер */
+    margin-bottom: 20px;             /* Отступ снизу */
+}
+
+/* Заголовок в карточке */
+.feature-card h3 {
+    font-size: 24px;                 /* Размер заголовка */
+    margin-bottom: 10px;             /* Отступ снизу */
+}
+
+/* Текст в карточке */
+.feature-card p {
+    color: var(--gray);              /* Серый цвет текста */
+}
+
+/*
+   СЕКЦИЯ АУТЕНТИФИКАЦИИ (AUTH)
+   Страницы входа и регистрации - белая карточка по центру
+*/
+.auth-section {
+    padding: 60px 0;                 /* Отступы сверху и снизу */
+    display: flex;                   /* Flexbox для центрирования */
+    align-items: center;             /* Выравнивание по центру по вертикали */
+    justify-content: center;         /* Выравнивание по центру по горизонтали */
+    min-height: calc(100vh - 200px); /* Минимальная высота = высота экрана минус 200px */
+}
+
+/* Белая карточка с формой */
+.auth-card {
+    background: var(--white);        /* Белый фон */
+    padding: 50px;                   /* Отступы внутри  */
+    border-radius: var(--radius);    /* Скруглённые углы */
+    box-shadow: var(--shadow);       /* Тень */
+    max-width: 450px;                /* Максимальная ширина */
+    width: 100%;                     /* На маленьких экранах занимает всю ширину */
+}
+
+/* Заголовок формы ("Вход в систему", "Регистрация") */
+.auth-title {
+    font-size: 32px;                 /* Размер заголовка */
+    text-align: center;              /* По центру */
+    margin-bottom: 30px;             /* Отступ снизу */
+}
+
+/* Форма (контейнер для полей) */
+.auth-form {
+    display: flex;                   /* Flexbox */
+    flex-direction: column;          /* Элементы в колонку (вертикально) */
+    gap: 20px;                       /* Расстояние между полями формы */
+}
+
+/* Группа полей */
+.form-group {
+    display: flex;                   /* Flexbox */
+    flex-direction: column;          /* Label сверху, input снизу */
+    gap: 8px;                        /* Расстояние между label и input */
+}
+
+/* Подпись поля (label) */
+.form-group label {
+    font-size: 14px;                 /* Размер текста */
+    font-weight: 500;                /* Средняя толщина */
+}
+
+/* Поле ввода (input) */
+.form-group input {
+    padding: 14px 18px;              /* Отступы внутри поля */
+    border: 2px solid var(--gray-light); /* Рамка */
+    border-radius: 8px;              /* Скруглённые углы */
+    font-family: 'Montserrat', sans-serif; /* Шрифт */
+    font-size: 14px;                 /* Размер текста */
+    transition: border-color 0.3s;   /* Плавное изменение цвета рамки */
+}
+
+/* Поле ввода при фокусе */
+.form-group input:focus {
+    outline: none;                   /* Убираем стандартную рамку браузера */
+    border-color: var(--primary);    /* Рамка становится розовой */
+}
+
+/* Текст внизу формы  */
+.auth-footer {
+    text-align: center;              /* По центру */
+    margin-top: 25px;                /* Отступ сверху */
+    color: var(--gray);              /* Серый цвет */
+}
+
+/* Ссылка в auth-footer */
+.auth-footer a {
+    color: var(--primary);           /* Розовый цвет */
+    font-weight: 500;                /* Средняя толщина */
+}
+
+/*
+   УВЕДОМЛЕНИЯ
+   Сообщения об ошибках и успехе
+*/
+.alert {
+    padding: 15px 20px;              /* Отступы внутри  */
+    border-radius: 8px;              /* Скруглённые углы */
+    margin-bottom: 20px;             /* Отступ снизу */
+    font-size: 14px;                 /* Размер текста */
+    transition: opacity 0.5s;        /*для анимации исчезновения */
+}
+
+/* Сообщение об ошибке */
+.alert-error {
+    background: #fdecea;             /* Светло-красный фон */
+    color: var(--danger);            /* Тёмно-красный текст */
+    border: 1px solid #f5c6cb;      /* Красная рамка */
+}
+
+/* Сообщение об успехе */
+.alert-success {
+    background: #d4edda;             /* Светло-зелёный фон */
+    color: var(--success);           /* Тёмно-зелёный текст */
+    border: 1px solid #c3e6cb;      /* Зелёная рамка */
+}
+
+/*
+   СЕКЦИЯ ПРОФИЛЯ (PROFILE)
+   Страница профиля с информацией о пользователе и списком заказов
+*/
+.profile-section {
+    padding: 40px 0;                 /* Отступы сверху и снизу */
+}
+
+/* Заголовок */
+.profile-header h1 {
+    font-size: 36px;                 /* Размер заголовка */
+    margin-bottom: 30px;             /* Отступ снизу */
+}
+
+/* Сетка профиля (2 колонки информация слева заказы справа) */
+.profile-grid {
+    display: grid;                   /* CSS Grid */
+    grid-template-columns: 350px 1fr; /* Левая колонка фиксированная правая занимает остальное */
+    gap: 40px;                       /* Расстояние между колонками */
+}
+
+/* Заголовки "Информация" и "Мои заказы" */
+.profile-info h2,
+.profile-orders h2 {
+    font-size: 24px;                 /* Размер заголовка */
+    margin-bottom: 20px;             /* Отступ снизу */
+}
+
+/* Карточка с информацией о пользователе */
+.info-card {
+    background: var(--white);        /* Белый фон */
+    padding: 25px;                   /* Отступы внутри */
+    border-radius: var(--radius);    /* Скруглённые углы */
+    box-shadow: var(--shadow);       /* Тень */
+    margin-bottom: 20px;             /* Отступ снизу */
+}
+
+/* в инфо */
+.info-card p {
+    margin-bottom: 10px;             /* Отступ между строками */
+    font-size: 14px;                 /* Размер текста */
+}
+
+/* Сообщение "У вас пока нет заказов" */
+.no-orders {
+    text-align: center;              /* По центру */
+    color: var(--gray);              /* Серый цвет */
+    padding: 40px;                   /* Отступы внутри */
+    background: var(--white);        /* Белый фон */
+    border-radius: var(--radius);    /* Скруглённые углы */
+}
+
+/* Список заказов */
+.orders-list {
+    display: flex;                   /* Flexbox */
+    flex-direction: column;          /* Заказы друг под другом */
+    gap: 20px;                       /* Расстояние между заказами */
+}
+
+/* Карточка заказа */
+.order-card {
+    background: var(--white);        /* Белый фон */
+    border-radius: var(--radius);    /* Скруглённые углы */
+    box-shadow: var(--shadow);       /* Тень */
+    display: flex;                   /* изображение слева, информация справа */
+    overflow: hidden;                /* Обрезает содержимое, выходящее за границы  */
+}
+
+/* Контейнер для изображения торта */
+.order-image {
+    width: 150px;                    /* Фиксированная ширина */
+    height: 150px;                   /* Фиксированная высота */
+    flex-shrink: 0;                  /* Не сжимается при нехватке места */
+}
+
+/* Изображение торта */
+.order-image img {
+    width: 100%;                     /* Занимает всю ширину контейнера */
+    height: 100%;                    /* Занимает всю высоту контейнера */
+    object-fit: cover;               /* заполняет весь контейнер */
+}
+
+/* Детали заказа текст справа от изображения */
+.order-details {
+    padding: 20px;                   /* Отступы внутри */
+    flex: 1;                         /* Занимает всё оставшееся пространство */
+}
+
+/* Название торта */
+.order-details h3 {
+    font-size: 18px;                 /* Размер заголовка */
+    margin-bottom: 8px;              /* Отступ снизу */
+}
+
+/* Имя кондитера */
+.order-confectioner {
+    color: var(--gray);              /* Серый цвет */
+    font-size: 13px;                 /* Маленький размер */
+    margin-bottom: 5px;              /* Отступ снизу */
+}
+
+/* Цена заказа */
+.order-price {
+    font-size: 18px;                 /* Размер текста */
+    font-weight: 600;                /* Полужирный */
+    color: var(--primary);           /* Розовый цвет */
+    margin-bottom: 5px;              /* Отступ снизу */
+}
+
+/* Бейдж статуса  */
+.status-badge {
+    display: inline-block;           /* Блочно-строчный  */
+    padding: 4px 12px;               /* Отступы внутри */
+    background: var(--gray-light);   /* Светло-серый фон */
+    border-radius: 15px;             /* Круглые края */
+    font-size: 12px;                 /* Маленький размер текста */
+}
+
+/* Контейнер для кнопки "Удалить" */
+.order-actions {
+    display: flex;
+    align-items: center;             /* Выравнивание по центру по вертикали */
+    padding: 20px;                   /* Отступы внутри */
+}
+
+/*
+   СЕКЦИЯ КОНДИТЕРОВ
+   Страница со списком всех кондитеров в виде сетки карточек
+*/
+.confectioners-section {
+    padding: 50px 0;                 /* Отступы сверху и снизу */
+}
+
+/* Заголовок страницы "Наши кондитеры" */
+.page-title {
+    font-size: 40px;                 /* Большой размер */
+    text-align: center;              /* По центру */
+    margin-bottom: 10px;             /* Отступ снизу */
+}
+
+/* Подзаголовок "Выберите мастера" */
+.page-subtitle {
+    text-align: center;              /* По центру */
+    color: var(--gray);              /* Серый цвет */
+    margin-bottom: 50px;             /* Отступ снизу */
+}
+
+/* Сетка карточек кондитеров (3 колонки) */
+.confectioners-grid {
+    display: grid;                   /* CSS Grid */
+    grid-template-columns: repeat(3, 1fr); /* 3 колонки одинаковой ширины */
+    gap: 30px;                       /* Расстояние между карточками */
+}
+
+/* Карточка кондитера (клик ссылка) */
+.confectioner-card {
+    background: var(--white);        /* Белый фон */
+    border-radius: var(--radius);    /* Скруглённые углы */
+    box-shadow: var(--shadow);       /* Тень */
+    overflow: hidden;                /* Обрезает содержимое за границами */
+    transition: transform 0.3s, box-shadow 0.3s; /* Плавная анимация и тени */
+}
+
+/* Эффект при наведении на карточку */
+.confectioner-card:hover {
+    transform: translateY(-5px);     /* Сдвиг вверх */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); /* Увеличенная тень */
+}
+
+/* Контейнер для изображения кондитера */
+.confectioner-image {
+    height: 250px;                   /* Фиксированная высота */
+    overflow: hidden;                /* Обрезает изображение, если оно больше */
+}
+
+/* Изображение кондитера */
+.confectioner-image img {
+    width: 100%;                     /* Занимает всю ширину */
+    height: 100%;                    /* Занимает всю высоту */
+    object-fit: cover;               /* заполняет контейнер */
+}
+
+/* Информация о кондитере (текст под изображением) */
+.confectioner-info {
+    padding: 25px;                   /* Отступы внутри */
+}
+
+/* Имя кондитера */
+.confectioner-info h3 {
+    font-size: 22px;                 /* Размер заголовка */
+    margin-bottom: 10px;             /* Отступ снизу */
+}
+
+/* Описание кондитера */
+.confectioner-desc {
+    color: var(--gray);              /* Серый цвет */
+    font-size: 14px;                 /* Размер текста */
+    margin-bottom: 15px;             /* Отступ снизу */
+}
+
+/* Контейнер для рейтинга (звёзды + число) */
+.confectioner-rating {
+    display: flex;                   /* звёзды и число в ряд */
+    align-items: center;             /* Выравнивание по центру по вертикали */
+    gap: 8px;                        /* Расстояние между звёздами и числом */
+}
+
+/* Звёзды рейтинга  */
+.stars {
+    color: #f1c40f;                  /* Жёлтый цвет */
+}
+
+/* Числовое значение рейтинга */
+.rating-value {
+    font-weight: 600;                /* Полужирный */
+}
+
+/*
+   СЕКЦИЯ КАТАЛОГА ТОРТОВ
+   Страница с каталогом тортов конкретного кондитера
+*/
+.catalog-section {
+    padding: 40px 0;                 /* Отступы сверху и снизу */
+}
+
+/* Заголовок каталога (с ссылкой "Назад" и именем кондитера) */
+.catalog-header {
+    margin-bottom: 40px;             /* Отступ снизу */
+}
+
+/* Ссылка " Назад к кондитерам" */
+.back-link {
+    display: inline-block;           /* Блочно-строчный */
+    color: var(--gray);              /* Серый цвет */
+    margin-bottom: 15px;             /* Отступ снизу */
+    font-size: 14px;                 /* Размер текста */
+}
+
+/* Эффект при наведении на ссылку */
+.back-link:hover {
+    color: var(--primary);           /* Розовый цвет */
+}
+
+/* Заголовок "Торты от " */
+.catalog-header h1 {
+    font-size: 36px;                 /* Размер заголовка */
+    margin-bottom: 5px;              /* Отступ снизу */
+}
+
+/* Телефон кондитера */
+.confectioner-phone {
+    color: var(--gray);              /* Серый цвет */
+}
+
+/* Сетка карточек тортов (4 колонки) */
+.cakes-grid {
+    display: grid;                   /* CSS Grid */
+    grid-template-columns: repeat(4, 1fr); /* 4 колонки одинаковой ширины */
+    gap: 25px;                       /* Расстояние между карточками */
+}
+
+/* Карточка торта */
+.cake-card {
+    background: var(--white);        /* Белый фон */
+    border-radius: var(--radius);    /* Скруглённые углы */
+    box-shadow: var(--shadow);       /* Тень */
+    overflow: hidden;                /* Обрезает содержимое за границами */
+}
+
+/* Контейнер для изображения торта */
+.cake-image {
+    position: relative;              /* позиционирование */
+    height: 220px;                   /* Фиксированная высота */
+    overflow: hidden;                /* Обрезает изображение */
+}
+
+/* Изображение торта */
+.cake-image img {
+    width: 100%;                     /* Занимает всю ширину */
+    height: 100%;                    /* Занимает всю высоту */
+    object-fit: cover;               /* Обрезает сохраняя пропорции */
+}
+
+/* Информация о торте */
+.cake-info {
+    padding: 20px;                   /* Отступы внутри */
+}
+
+/* Название торта */
+.cake-name {
+    font-size: 16px;                 /* Размер текста */
+    margin-bottom: 5px;              /* Отступ снизу */
+    line-height: 1.3;                /* Высота строки */
+}
+
+/* артикул */
+.cake-sku {
+    color: var(--gray);              /* Серый цвет */
+    font-size: 12px;                 /* Маленький размер */
+    margin-bottom: 10px;             /* Отступ снизу */
+}
+
+/* Контейнер для цены */
+.cake-price {
+    display: flex;                   /* Flexbox */
+    align-items: center;             /* Выравнивание по центру по вертикали */
+    gap: 10px;                       /* Расстояние между элементами */
+    margin-bottom: 15px;             /* Отступ снизу */
+}
+
+/* Текущая цена */
+.price-current {
+    font-size: 20px;                 /* Размер текста */
+    font-weight: 600;                /* Полужирный */
+    color: var(--secondary);         /* Тёмно-синий цвет */
+}
+
+/* Сообщение "У этого кондитера пока нет тортов" */
+.no-cakes {
+    text-align: center;              /* По центру */
+    color: var(--gray);              /* Серый цвет */
+    padding: 60px;                   /* Отступы внутри */
+    background: var(--white);        /* Белый фон */
+    border-radius: var(--radius);    /* Скруглённые углы */
+}
